@@ -345,7 +345,7 @@ function earGeometry(
 function tailGeometry(band: number, s: number, lidHalf: number, lidH: number) {
   const L = lidHalf,
     H = lidH;
-  const P: [number, number, number][] = (
+  const P: THREE.Vector3[] = (
     [
       [0.06, 0.02, 0.09],
       [0.2, 0.045, 0.3],
