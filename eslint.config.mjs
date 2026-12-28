@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone Node e2e scripts (CommonJS, not part of the app bundle):
+    "test-*.cjs",
+    "shot-*.cjs",
   ]),
 ]);
 
