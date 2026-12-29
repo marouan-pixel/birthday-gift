@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { useFirstGesture } from "@/hooks/useFirstGesture";
+import { BUNDLED_MUSIC_URL } from "@/lib/audio/bundledTrack";
 import type { Settings, StageId } from "@/types";
 
 export type SfxKind = "envelope" | "gift" | "birthday";
@@ -48,7 +49,9 @@ function resolveTrack(settings: Settings, stage: StageId): string | null {
   const track =
     (requested ? library.find((t) => t.id === requested) : undefined) ??
     library[0];
-  return track?.url ?? null;
+  // Nothing configured in the library → play the track bundled with the
+  // site (static asset, no upload/database/API involved).
+  return track?.url ?? BUNDLED_MUSIC_URL;
 }
 
 /**
