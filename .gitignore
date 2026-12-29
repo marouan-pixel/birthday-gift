@@ -42,3 +42,7 @@ next-env.d.ts
 
 # runtime data (settings + uploads for local storage mode)
 /data/
+
+# cloudflare / opennext generated output
+/.open-next/
+/.wrangler/
