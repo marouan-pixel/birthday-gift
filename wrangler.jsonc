@@ -3,10 +3,11 @@
   // Cloudflare Workers config for the OpenNext build of this app.
   //
   // `name` and the WORKER_SELF_REFERENCE `service` below MUST both equal the
-  // deployed Worker name ("celia"). Keeping all three in sync (package.json
-  // name, wrangler name, self-reference service) is what makes the binding
-  // resolve — a mismatch fails the deploy with error 10143.
-  "name": "celia",
+  // deployed Worker name ("birthday-gift"). A mismatch between them fails the
+  // deploy with error 10143. The explicit `services` entry also stops
+  // wrangler's autoconfig from re-deriving the binding from package.json's
+  // name ("celia" — the npm package name, which is unrelated to the Worker).
+  "name": "birthday-gift",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-03-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -18,7 +19,7 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       // Must match this Worker's deployed name (and "name" above)
-      "service": "celia"
+      "service": "birthday-gift"
     }
   ],
   "images": {
