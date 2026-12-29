@@ -8,7 +8,8 @@
     "build:worker": "opennextjs-cloudflare build",
     "start": "next start",
     "lint": "eslint",
-    "deploy:worker": "opennextjs-cloudflare build && wrangler deploy"
+    "deploy:worker": "opennextjs-cloudflare build && wrangler deploy",
+    "prepare": "node scripts/ensure-open-next.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
