@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AudioProvider, useAudio } from "@/components/audio/AudioProvider";
-import { MusicPill } from "@/components/audio/MusicPill";
 import { EnvelopeStage } from "@/components/experience/stages/EnvelopeStage";
 import { CelebrationStage } from "@/components/experience/stages/CelebrationStage";
 import { LetterStage } from "@/components/experience/stages/LetterStage";
@@ -142,7 +141,6 @@ function StageController({ settings }: { settings: Settings }) {
     return (
       <div className="relative min-h-dvh w-full" style={themeStyle(settings)}>
         <IntroFilm reduced={reduced} onEnter={enterExperience} />
-        <MusicPill />
       </div>
     );
   }
@@ -154,7 +152,6 @@ function StageController({ settings }: { settings: Settings }) {
           {renderStage()}
         </motion.div>
       </AnimatePresence>
-      <MusicPill />
     </div>
   );
 }
