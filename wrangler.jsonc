@@ -2,15 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // Cloudflare Workers config for the OpenNext build of this app.
   //
-  // WHY THIS FILE EXISTS: without a committed wrangler config, Cloudflare's
-  // build autoconfig generates the WORKER_SELF_REFERENCE service binding from
-  // package.json's name ("celia") while the deployed Worker is named
-  // "birthday-gift" (the Cloudflare/GitHub project name), which fails with:
-  //   Service binding 'WORKER_SELF_REFERENCE' references Worker 'celia'
-  //   which was not found. [code: 10143]
-  // Pinning `name` AND the self-reference `service` to the actual Worker name
-  // makes the binding resolve. Keep both === your Cloudflare Worker name.
-  "name": "birthday-gift",
+  // `name` and the WORKER_SELF_REFERENCE `service` below MUST both equal the
+  // deployed Worker name ("celia"). Keeping all three in sync (package.json
+  // name, wrangler name, self-reference service) is what makes the binding
+  // resolve — a mismatch fails the deploy with error 10143.
+  "name": "celia",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-03-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -22,7 +18,7 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       // Must match this Worker's deployed name (and "name" above)
-      "service": "birthday-gift"
+      "service": "celia"
     }
   ],
   "images": {
