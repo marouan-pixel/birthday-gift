@@ -87,7 +87,7 @@ export function GiftFlow({
     setBurst((b) => b + 1);
   }, []);
 
-  const { announcement, subline } = settings.content.gift;
+  const { subline } = settings.content.gift;
   const sub = subline.replace(/\{n\}/g, String(diamonds));
 
   return (
@@ -187,15 +187,6 @@ export function GiftFlow({
             >
               {count} 💎
             </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.55 }}
-              className="gold-text font-display text-[clamp(20px,6vw,30px)] font-semibold tracking-[0.14em]"
-            >
-              {announcement}
-            </motion.p>
           </div>
 
           <div className="pointer-events-auto mb-4 flex w-full max-w-[420px] flex-col items-center gap-4">

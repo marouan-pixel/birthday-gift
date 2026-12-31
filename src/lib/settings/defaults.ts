@@ -70,7 +70,7 @@ I hope this little surprise made your day as special as you are.`,
     autoplayDelay: 4.5,
   },
   gift: {
-    diamonds: 880,
+    diamonds: 1000,
   },
   effects: {
     animations: true,
