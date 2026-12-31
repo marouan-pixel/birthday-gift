@@ -189,6 +189,35 @@ export function GiftFlow({
             </motion.h2>
           </div>
 
+          {/* Final romantic message — fades in only after the box opening and
+              the entire reveal animation have finished (last entrance ends at
+              ~1.85s; count-up ends at 1.5s). Only in the full gift experience. */}
+          {startPhase === "box" && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                delay: reduced ? 0.5 : 2.2,
+                duration: reduced ? 0.4 : 1.1,
+                ease: [0.22, 0.61, 0.36, 1],
+              }}
+              className="pointer-events-none mx-auto w-full max-w-[430px] px-2 text-center"
+            >
+              <p className="font-script text-[clamp(16px,4.2vw,19px)] leading-relaxed text-[var(--stage-text)]">
+                {"Thank you, my love, for everything. ❤️"}
+              </p>
+              <p className="mt-2.5 font-script text-[clamp(15px,4vw,17.5px)] leading-relaxed text-[var(--stage-text)]/90">
+                {"I will keep loving you for all my life, and I promise you that I'm getting closer to ending this distance between us."}
+              </p>
+              <p className="mt-2.5 font-script text-[clamp(15px,4vw,17.5px)] leading-relaxed text-[var(--stage-text)]/90">
+                {"I promise, my love, that the day when we finally won't have to be apart anymore is getting closer."}
+              </p>
+              <p className="mt-2.5 font-script text-[clamp(16px,4.2vw,19px)] leading-relaxed text-[var(--stage-text)]">
+                {"Forever yours. ❤️"}
+              </p>
+            </motion.div>
+          )}
+
           <div className="pointer-events-auto mb-4 flex w-full max-w-[420px] flex-col items-center gap-4">
             <motion.p
               initial={{ opacity: 0, y: 14 }}

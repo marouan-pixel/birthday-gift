@@ -194,22 +194,16 @@ async function main() {
     await sleep(3500);
     await shot("shot-b-album.png");
 
-    console.log("4. desktop — Arabic surprise (RTL)");
+    console.log("4. desktop — special stage (surprise sentence removed)");
     await jumpTo("special");
-    await waitFor("Arabic surprise", () => hasText(AR));
-    check("exact Arabic surprise text present", true);
+    await waitFor("Arabic main message", () => hasText("تستاهلي"));
     check(
       "existing Arabic message preserved",
       await evalJs(`document.body.innerText.includes("تستاهلي")`),
     );
     check(
-      "surprise paragraph is dir=rtl lang=ar",
-      await evalJs(
-        `(() => {
-          const p = [...document.querySelectorAll("p")].find((p) => p.textContent.includes(${JSON.stringify(AR)}));
-          return !!p && p.getAttribute("dir") === "rtl" && p.getAttribute("lang") === "ar";
-        })()`,
-      ),
+      "removed surprise sentence absent",
+      !(await hasText(AR)),
     );
     await sleep(4500);
     await shot("shot-b-special.png");
@@ -262,8 +256,8 @@ async function main() {
     check("memory card renders reduced", true);
 
     await jumpTo("special");
-    await waitFor("Arabic reduced", () => hasText(AR));
-    check("Arabic surprise renders reduced", true);
+    await waitFor("Arabic reduced", () => hasText("تستاهلي"));
+    check("removed surprise sentence stays absent (reduced)", !(await hasText(AR)));
 
     await jumpTo("final");
     await waitFor("greeting 2 reduced", () => hasText(GREETING2_LINE));

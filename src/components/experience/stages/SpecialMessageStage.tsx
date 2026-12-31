@@ -51,22 +51,6 @@ export function SpecialMessageStage({
               <span className="text-[16px]">✨</span>
               <span className="h-px w-10 bg-[var(--stage-gold)]" />
             </div>
-
-            {/* Arabic surprise — delayed pop-in with a soft golden glow */}
-            <motion.p
-              dir="rtl"
-              lang="ar"
-              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: reduced ? 0.3 : 1.7, duration: reduced ? 0.3 : 0.85, ease: [0.22, 0.61, 0.36, 1] }}
-              className="relative mt-5 text-center text-[clamp(17px,5vw,22px)] leading-[1.9] text-[var(--stage-seal)]"
-              style={{
-                fontFamily: "var(--font-arabic)",
-                animation: reduced ? "none" : "text-glow 3.2s ease-in-out 2.4s infinite",
-              }}
-            >
-              هذه مجرد بداية مفاجآتكِ! ❤️
-            </motion.p>
           </div>
         </motion.div>
 
