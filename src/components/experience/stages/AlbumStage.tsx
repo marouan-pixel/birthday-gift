@@ -155,7 +155,7 @@ export function AlbumStage({
                   )}
 
                   <div
-                    className="relative rounded-[6px] bg-white p-3 pb-14 shadow-[0_2px_4px_rgba(74,44,47,0.12),0_18px_40px_-14px_rgba(169,45,66,0.4)]"
+                    className="relative rounded-[6px] bg-white p-3 shadow-[0_2px_4px_rgba(74,44,47,0.12),0_18px_40px_-14px_rgba(169,45,66,0.4)]"
                     style={{ transform: "rotate(0deg)" }}
                   >
                     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[3px] bg-soft-pink">
@@ -178,7 +178,7 @@ export function AlbumStage({
                         }}
                       />
                     </div>
-                    <figcaption className="absolute bottom-3 left-0 right-0 text-center font-script text-[clamp(17px,5vw,21px)] text-[#5b3a3f]">
+                    <figcaption className="mt-3 text-center font-script text-[clamp(17px,5vw,21px)] text-[#5b3a3f]">
                       {caption}
                     </figcaption>
                   </div>
