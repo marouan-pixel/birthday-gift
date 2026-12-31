@@ -85,5 +85,52 @@ I hope this little surprise made your day as special as you are.`,
     diamonds: true,
     final: true,
   },
-  photos: [],
+  photos: [
+    {
+      id: "memory-D",
+      url: "/images/D.jpeg",
+      caption: "Our very first time playing Duo together. ❤️",
+      name: "D.jpeg",
+    },
+    {
+      id: "memory-A",
+      url: "/images/A.jpeg",
+      caption: "The first thing that made us start talking to each other. ❤️",
+      name: "A.jpeg",
+    },
+    {
+      id: "memory-B",
+      url: "/images/B.jpeg",
+      caption:
+        "The first time we went out together. You were scared, but I stayed by your side. ❤️",
+      name: "B.jpeg",
+    },
+    {
+      id: "memory-F",
+      url: "/images/F.jpeg",
+      caption:
+        "This is where they cut off our connection, so we moved to YouTube until someone started liking all our comments. Hahaha! 😂",
+      name: "F.jpeg",
+    },
+    {
+      id: "memory-E",
+      url: "/images/E.jpeg",
+      caption:
+        "This is where I gave you the Mag, and I was always following you around in the game. Hahaha! ❤️",
+      name: "E.jpeg",
+    },
+    {
+      id: "memory-C",
+      url: "/images/C.jpeg",
+      caption:
+        "This is where I used to come and show you the moon, while you showed me how to adjust your aim. Hahaha! 🌙",
+      name: "C.jpeg",
+    },
+    {
+      id: "memory-G",
+      url: "/images/G.jpeg",
+      caption: "We'll stay together until death. ❤️",
+      name: "G.jpeg",
+    },
+  ],
 };
