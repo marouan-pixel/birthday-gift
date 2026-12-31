@@ -72,6 +72,18 @@ function StageController({ settings }: { settings: Settings }) {
     if (n) goTo(n);
   }, [goTo, stage, stages]);
 
+  /** Final CTA of the gift flow: the gift stage already showed the full
+   *  reveal, so skip the duplicate "diamonds" stage and land directly on
+   *  the final message (fall back to it if the final stage is disabled). */
+  const finishFlow = useCallback(() => {
+    const i = stageIndex(stages, stage);
+    let target = stages[i + 1];
+    if (stage === "gift" && target === "diamonds" && stages[i + 2]) {
+      target = stages[i + 2];
+    }
+    if (target) goTo(target);
+  }, [goTo, stage, stages]);
+
   // Keep the stage track in sync (music follows the story).
   useEffect(() => {
     audioRef.current.setStage(stage);
@@ -124,7 +136,7 @@ function StageController({ settings }: { settings: Settings }) {
             key="gift-flow"
             {...common}
             startPhase={stage === "diamonds" ? "diamond" : "box"}
-            onFinished={next}
+            onFinished={finishFlow}
           />
         );
       case "final":
